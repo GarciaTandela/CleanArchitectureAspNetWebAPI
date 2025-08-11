@@ -1,0 +1,17 @@
+﻿Nota: Presentation -> Application -> Domain <- Infrastructure (via interfaces implementadas)
+
+A camada de dominio é a mais pura, sem dependências externas, apenas com regras de negócio (Abstrações ou contratos via Interface), validações e entidades.
+
+// A camada de aplicação é responsável por orquestrar as regras de negócio, chamar os repositórios e serviços necessários, e retornar os resultados para a camada de apresentação.
+
+// A camada de apresentação é responsável por receber as requisições HTTP, chamar os casos de uso da camada de aplicação e retornar as respostas para o cliente.
+
+// A camada de infraestrutura é responsável por implementar as interfaces definidas na camada de domínio e fornecer acesso a recursos externos, como bancos de dados, serviços externos, etc.
+
+Nota2: Defiinir a string de conexão no appsettings.json e usar o IConfiguration para injetar a configuração no DbContext.
+
+Unity of Work: O padrão Unit of Work visa tratar as operações de base de dados como uma única transação, garantindo que todas as operações sejam concluídas com sucesso ou revertidas em caso de falha. Isso é especialmente útil em cenários onde múltiplas entidades estão sendo modificadas e precisam ser salvas juntas.
+
+dotnet ef migrations add Initial --project CleanArchitecture.Infrastructure -s CleanArchitecture.API  -c AppDbContext --verbose
+
+dotnet ef database update Initial --project CleanArchitecture.Infrastructure -s CleanArchitecture.API  -c AppDbContext --verbose
